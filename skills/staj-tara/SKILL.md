@@ -5,7 +5,7 @@ description: >-
   Techcareer, Toptalent, LinkedIn staj sayfaları ve (erişim varsa) Gmail'deki LinkedIn iş
   uyarılarını tarar; kullanıcının profiline uyan açık staj ilanlarını ve kariyer
   etkinliklerini numaralı liste olarak sunar, seçilenleri son başvuru gününe takvime ekler.
-  Tetik: "staj kur", "staj tara", "youthall tara", "anbean tara", "yeni staj ilanı var mı",
+  Tetik: "staj kur", "staj ayarla", "staj tara", "youthall tara", "anbean tara", "yeni staj ilanı var mı",
   "staj ve etkinlikleri listele", "başvurulacak staj bul". Kariyer etkinliği ya da staj
   ilanı arandığında site adı geçmese de kullan. Başvuru göndermez.
 ---
@@ -32,14 +32,40 @@ Elindeki karşılığı kullan; yoksa yedek yola geç ve neyin taranamadığın�
 
 Kurulu olmayan bir araç ya da paketi kullanıcıya sormadan kurma.
 
-## 0. İlk kurulum ("staj kur")
+## 0. Kurulum ("staj kur") ve ayar değiştirme ("staj ayarla")
 
-`~/.staj-tara/profil.md` yoksa taramadan önce `assets/profil.example.md` alanlarını kısa sorularla
-öğren (kullanıcı CV paylaşırsa oradan çıkar ve teyit ettir), sonra dosyayı yaz. Telefon, adres,
-kimlik numarası gibi taramada gerekmeyen bilgileri kaydetme. Cevaplanmayan alanı boş bırak,
-tahminle doldurma.
+`~/.staj-tara/profil.md` yoksa taramadan önce kurulumu yap. Soru-cevapla ilerle:
+
+- Her mesajda **tek konu** sor, cevabı bekle. Hepsini birden form gibi dökme.
+- Seçenek ve varsayılan öner; kullanıcı "geç" derse varsayılanı kullan ya da alanı boş bırak,
+  tahminle doldurma. Ajanın seçenekli soru aracı varsa onu kullan.
+- Dosyanın şablonu `assets/profil.example.md`.
+
+Sıra:
+
+1. **Profil:** üniversite, bölüm, sınıf, mezuniyet yılı. Kullanıcı CV paylaşırsa oradan çıkar,
+   teyit ettir, yalnız eksikleri sor.
+2. **Aranan:** staj türü, şehirler, haftalık gün, staj sigortası, ilgi alanları, diller, araçlar.
+3. **Etkinlikler:** yalnız staj mı, kariyer etkinlikleri de mi (varsayılan: ikisi de).
+4. **Kaynaklar:** kaynak listesini göster, istemediklerini kapat. Şunu açıkça söyle:
+   "Hazır kaynaklar mühendislik ve teknoloji ağırlıklı. Başka bir bölümdeysen kendi alanının
+   LinkedIn sayfalarını ve kariyer sitelerini ekleyebiliriz." Bölümüne göre ek sayfa isteyip
+   istemediğini sor. Web aramasıyla aday önerebilirsin; yalnız onayladıklarını ekle.
+5. **Erişimler:** Gmail, takvim ve tarayıcıdan hangileri bu ajanda var, kontrol et ve söyle.
+   Eksik olanın hangi kaynağı kapattığını belirt.
+6. **Sunum:** kaçarlı gruplar (varsayılan 5), elenmesini istediği şirket ya da sektör, takvime
+   ekleme isteği.
+7. **İlk toplu LinkedIn taraması** (1c): ister misin, kaç ay geriye?
+
+Sonunda ayarların kısa özetini göster, onay alınca dosyayı yaz. "staj ayarla" dendiğinde
+yalnız değişmesi istenen konuyu sor, kalanına dokunma.
+
+Telefon, adres, kimlik numarası gibi taramada gerekmeyen bilgileri kaydetme.
 
 ## 1. Tara
+
+Profildeki ayarlara uy: kapalı kaynağı raporlama ve gezme, etkinlik istenmiyorsa
+etkinlik tablosunu çıkarma.
 
 ```bash
 python <skill>/scripts/tara.py tara --kaydet
@@ -77,7 +103,7 @@ Gmail erişimi varsa ara: `from:jobalerts-noreply@linkedin.com newer_than:7d` (s
 Açık" programlar, `/etkinlikler` ve `/yetenek-programlari`. "Yayına Alındığında Haber Ver"
 olanlar açık değildir.
 
-**LinkedIn sayfaları** (profildeki ek sayfalarla birlikte):
+**LinkedIn sayfaları** (açık olan hazır sayfalar ve profildeki ek sayfalar):
 
 - `https://www.linkedin.com/company/itukariyer/posts/?feedView=all`
 - `https://www.linkedin.com/company/staj-ve-burs-ilanlari/posts/?feedView=all`
@@ -85,8 +111,8 @@ olanlar açık değildir.
 
 Betik LinkedIn'i çekmez (LinkedIn otomatik kazımayı engelliyor ve yasaklıyor).
 
-- Giriş yapmadan görünen son birkaç gönderiyi oku; parola girme. Kaç gönderi görebildiğini söyle,
-  "hepsi tarandı" deme. Gördüklerinin hepsi yeniyse arada kaçan olabilir.
+- **Rutin tarama:** giriş yapmadan görünen son gönderileri (genelde 5 kadar) oku. Kaç gönderi
+  görebildiğini söyle, "hepsi tarandı" deme. Gördüklerinin hepsi yeniyse arada kaçan olabilir.
 - Beğeni, yorum, takip, mesaj gibi hiçbir etkileşim yapma.
 - Yalnız ilan, program ve etkinlik gönderilerini al.
 - Başvuru bağlantısını aç (`lnkd.in` ara sayfasındaki hedef adresi oku, tanıdık değilse
@@ -101,6 +127,21 @@ profildeki şehir için stajyer ilanlarının ilk sayfasını oku. CAPTCHA ya da
 söyle. `/filtre` adreslerine gitme, toplu gezme.
 
 Birden çok kaynakta geçen ilanı bir kez listele.
+
+## 1c. İlk toplu LinkedIn taraması (sayfa başına bir kez)
+
+Rutin tarama yalnız son birkaç gönderiyi gördüğü için, başlangıçta birikmiş ilanlar bir kez
+geniş okunur. Profilde "Toplu tarama" altında tarihi olmayan her açık LinkedIn sayfası için
+geçerlidir; sonradan eklenen sayfalar da dahil.
+
+- Önce sor. LinkedIn otomatik kullanımı kısıtlar; kullanıcı istemezse yapma ve rutinle devam et.
+- Kullanıcının kendi oturumu açık tarayıcısında, yalnız okuyarak, istenen süre kadar geriye
+  (varsayılan 2 ay) kaydır. Parola girme; giriş gerekiyorsa kullanıcı yapsın. Doğrulama ya da
+  engel çıkarsa dur.
+- Oturumlu tarayıcıya erişimin yoksa bunu söyle; kullanıcı gönderileri yapıştırabilir.
+- Eski gönderilerin çoğunda tarih yazmaz: doğrulanmamış ilanı "açık" diye sunma (2b).
+- Gördüğün gönderileri `isaretle` ile kaydet. Bitince profildeki "Toplu tarama" altına sayfa
+  adı, tarih ve kaç gönderi / ne kadar geriye gidildiğini yaz. Yarım kaldıysa "yarım" yaz.
 
 ## 2. Profile göre ele
 
@@ -142,7 +183,8 @@ bulunamayanlar sonda. Sonra:
 3. **Elediklerim** (kısa)
 4. **Önerim:** 3-5 numara ve gerekçesi. Zayıf uyumu açıkça söyle.
 
-Numaralar iki tabloda kesintisiz ilerler. Aday çoksa 5'erli gruplar hâlinde sun. Yeni olanları 🆕
+Numaralar iki tabloda kesintisiz ilerler. Aday çoksa profildeki grup boyutuyla (varsayılan 5) sun,
+istenince sonraki grubu getir. Yeni olanları 🆕
 ile işaretle.
 
 ## 4. Takvime ekle
